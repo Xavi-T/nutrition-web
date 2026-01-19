@@ -9,7 +9,7 @@ export const Logo = ({ image, locale }: { image?: Image; locale?: string }) => {
   if (image) {
     return (
       <Link
-        href={`/${locale || 'en'}`}
+        href={`/${locale || 'vi'}`}
         className="font-normal flex space-x-2 items-center text-sm mr-4  text-black   relative z-20"
       >
         <BlurImage
@@ -20,7 +20,7 @@ export const Logo = ({ image, locale }: { image?: Image; locale?: string }) => {
           className="h-10 w-10 rounded-xl mr-2"
         />
 
-        <span className="text-white font-bold">LaunchPad</span>
+        <span className="text-white font-bold">Nutrition Made Easy</span>
       </Link>
     );
   }

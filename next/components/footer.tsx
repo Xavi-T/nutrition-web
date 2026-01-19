@@ -20,7 +20,7 @@ export const Footer = async ({
             </div>
             <div className="max-w-xs">{data?.description}</div>
             <div className="mt-4">{data?.copyright}</div>
-            <div className="mt-10">
+            {/* <div className="mt-10">
               Designed and Developed by{' '}
               <a className="text-white underline" href="https://aceternity.com">
                 Aceternity
@@ -60,7 +60,7 @@ export const Footer = async ({
               >
                 Aceternity UI
               </a>
-            </div>
+            </div> */}
           </div>
           <div className="grid grid-cols-3 gap-10 items-start mt-10 md:mt-0">
             <LinkSection links={data?.internal_links} locale={locale} />
