@@ -1,16 +1,12 @@
 'use client';
 
-import {
-  IconBrandGithub,
-  IconBrandLinkedin,
-  IconBrandX,
-} from '@tabler/icons-react';
 import Link from 'next/link';
 
-import { Button } from '../elements/button';
 import ShootingStars from '@/components/decorations/shooting-star';
 import StarBackground from '@/components/decorations/star-background';
 import { AnimatedTooltip } from '@/components/ui/animated-tooltip';
+import { StrapiImage } from '@/components/ui/strapi-image';
+import { Button } from '../elements/button';
 
 export function FormNextToSection({
   heading,
@@ -24,30 +20,12 @@ export function FormNextToSection({
   form: any;
   section: any;
   social_media_icon_links: any;
-}) {
-  const socials = [
-    {
-      title: 'twitter',
-      href: 'https://twitter.com/strapijs',
-      icon: (
-        <IconBrandX className="h-5 w-5 text-muted  hover:text-neutral-100" />
-      ),
-    },
-    {
-      title: 'github',
-      href: 'https://github.com/strapi',
-      icon: (
-        <IconBrandGithub className="h-5 w-5 text-muted  hover:text-neutral-100" />
-      ),
-    },
-    {
-      title: 'linkedin',
-      href: 'https://linkedin.com/strapi',
-      icon: (
-        <IconBrandLinkedin className="h-5 w-5 text-muted  hover:text-neutral-100" />
-      ),
-    },
-  ];
+  }) {
+  
+  // Filter valid users (có firstname và image)
+  const validUsers = section?.users?.filter((user: any) => 
+    user?.firstname && user?.image
+  ) || [];
 
   return (
     <div className="w-full min-h-screen grid grid-cols-1 md:grid-cols-2 relative overflow-hidden">
@@ -103,21 +81,15 @@ export function FormNextToSection({
               </form>
             </div>
           </div>
-          <div className="flex items-center justify-center space-x-4 py-4">
-            {socials.map((social) => (
-              <Link href={social.href} target="_blank" key={social.title}>
-                {social.icon}
-              </Link>
-            ))}
-          </div>
+          
         </div>
       </div>
-      <div className="relative w-full z-20 hidden md:flex border-l border-charcoal overflow-hidden bg-neutral-900 items-center justify-center">
+      <div className="relative w-full py-10 md:py-0 z-20 overflow-visible md:flex border-l border-charcoal md:overflow-hidden bg-neutral-900 items-center justify-center">
         <StarBackground />
         <ShootingStars />
-        <div className="max-w-sm mx-auto">
+        <div className="max-w-sm mx-auto relative z-30">
           <div className="flex flex-row items-center justify-center mb-10 w-full">
-            <AnimatedTooltip items={section.users} />
+            <AnimatedTooltip items={validUsers} />
           </div>
           <p
             className={
@@ -133,6 +105,25 @@ export function FormNextToSection({
           >
             {section.sub_heading}
           </p>
+          <div className="flex mt-4 items-center justify-center space-x-4 py-4 relative z-40">
+            {social_media_icon_links.map((social: any) => (
+              <Link 
+                href={social.link[0]?.URL || '#'} 
+                target="_blank"
+                rel="noopener noreferrer"
+                key={social.id}
+                className="hover:opacity-70 hover:scale-110 transition-all duration-200 cursor-pointer relative z-50"
+              >
+                <StrapiImage
+                  src={social.image?.url}
+                  alt={social.image?.alternativeText || social.link[0]?.text || ''}
+                  width={32}
+                  height={32}
+                  className="object-contain rounded-full"
+                />
+              </Link>
+            ))}
+          </div>
         </div>
       </div>
     </div>
