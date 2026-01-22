@@ -58,7 +58,7 @@ export default async function LocaleLayout(props: {
           <Navbar data={pageData.navbar} locale={locale} />
           {children}
           <Footer data={pageData.footer} locale={locale} />
-          <AIToast />
+          {/* <AIToast /> */}
           {isDraftMode && <DraftModeBanner />}
         </div>
       </CartProvider>

@@ -4,7 +4,11 @@ const nextConfig = {
     root: process.cwd().replace('/next', ''),
   },
   images: {
-    remotePatterns: [{ hostname: process.env.IMAGE_HOSTNAME || 'localhost' }],
+    remotePatterns: [{ hostname: process.env.IMAGE_HOSTNAME || 'localhost' }, {
+        protocol: 'http',
+        hostname: '103.77.242.155',
+        pathname: '/uploads/**',
+      },],
   },
   pageExtensions: ['ts', 'tsx'],
   async redirects() {
