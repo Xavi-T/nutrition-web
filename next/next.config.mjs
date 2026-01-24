@@ -5,8 +5,8 @@ const nextConfig = {
   },
   images: {
     remotePatterns: [{ hostname: process.env.IMAGE_HOSTNAME || 'localhost' }, {
-        protocol: 'http',
-        hostname: '103.77.242.155',
+        protocol: 'https',
+        hostname: 'api.sontran.site',
         pathname: '/uploads/**',
       },],
   },
